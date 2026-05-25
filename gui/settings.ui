@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="font">
+   <font>
+    <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+    <pointsize>8</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="TitleLabel" name="label">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>24</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>设置</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="label_2">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>在这里可以调整各项设置。</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="SubtitleLabel" name="label_3">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>16</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>程序外观</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="RadioButton" name="radioButton">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>白天</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">appearanceBGroup</string>
+     </attribute>
+    </widget>
+   </item>
+   <item>
+    <widget class="RadioButton" name="radioButton_2">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>夜晚</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">appearanceBGroup</string>
+     </attribute>
+    </widget>
+   </item>
+   <item>
+    <widget class="RadioButton" name="radioButton_3">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>跟随系统设定</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">appearanceBGroup</string>
+     </attribute>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_3">
+     <item>
+      <widget class="BodyLabel" name="label_14">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>开关背景设定：</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="SwitchButton" name="label_13">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>开</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="BodyLabel" name="label_9">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>背景透明度</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Slider" name="horizontalSlider">
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="singleStep">
+        <number>1</number>
+       </property>
+       <property name="pageStep">
+        <number>1</number>
+       </property>
+       <property name="sliderPosition">
+        <number>1</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="BodyLabel" name="opacity">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>opacity</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="label_10">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>背景透明度可调整范围为0~1（1为完全不透明），步长为0.01，推荐0.50以下以确保可读性。默认为0.30。</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="label_8">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>*目前背景切换暂不支持，白天默认为Breach of Faith，夜晚默认为Grievous Lady，未来更新可能添加支持。</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="SubtitleLabel" name="label_4">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>16</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>设置程序行为</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="CheckBox" name="autoStartCheckBox">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>开机自启动（默认关）</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="CheckBox" name="followStartCheckBox">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>随E听说中学启动（默认开）</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="SubtitleLabel" name="label_5">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>16</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>快捷键</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="BodyLabel" name="label_6">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>设置老板键（按下一键隐藏）</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="LineEdit" name="hotkeyLine">
+       <property name="font">
+        <font>
+         <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+         <pointsize>8</pointsize>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="PushButton" name="hotkeyEdit">
+       <property name="text">
+        <string>修改</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="PushButton" name="resetButton">
+       <property name="text">
+        <string>重置为默认值</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="label_11">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>默认快捷键为Alt+Shift+D。</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="Line" name="line">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="tip">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>8</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Tip: nora2r is god of Hardcore</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>TitleLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>BodyLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>PushButton</class>
+   <extends>QPushButton</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>SubtitleLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>RadioButton</class>
+   <extends>QRadioButton</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>CheckBox</class>
+   <extends>QCheckBox</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>Slider</class>
+   <extends>QSlider</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>SwitchButton</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>LineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+ <buttongroups>
+  <buttongroup name="appearanceBGroup"/>
+ </buttongroups>
+</ui>

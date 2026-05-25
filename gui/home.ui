@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="TitleLabel" name="titleLabel">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+       <pointsize>24</pointsize>
+       <weight>75</weight>
+       <italic>false</italic>
+       <bold>true</bold>
+       <underline>false</underline>
+       <strikeout>false</strikeout>
+      </font>
+     </property>
+     <property name="text">
+      <string>Welcome! </string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="subtLabel1">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+      </font>
+     </property>
+     <property name="locale">
+      <locale language="Chinese" country="China"/>
+     </property>
+     <property name="text">
+      <string>欢迎使用ETSAnsReader - 这是一款用于读取ETS（E听说中学）下载的试卷的答案的程序。</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="subtLabel2">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+      </font>
+     </property>
+     <property name="locale">
+      <locale language="Chinese" country="China"/>
+     </property>
+     <property name="text">
+      <string>目前仅支持读取高中版上海的标准听说测试试卷答案。（包含听力答案+口语参考回答）</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="subtLabel3">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+      </font>
+     </property>
+     <property name="locale">
+      <locale language="Chinese" country="China"/>
+     </property>
+     <property name="text">
+      <string>（如果你愿意提供样本或合作，做其他版本的也不是不行（）</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>40</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <item>
+          <widget class="SubtitleLabel" name="subt_label">
+           <property name="font">
+            <font>
+             <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+             <pointsize>14</pointsize>
+            </font>
+           </property>
+           <property name="locale">
+            <locale language="Chinese" country="China"/>
+           </property>
+           <property name="text">
+            <string>试试下面这些操作：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="PushButton" name="ets_launch_button">
+           <property name="font">
+            <font>
+             <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+            </font>
+           </property>
+           <property name="locale">
+            <locale language="Chinese" country="China"/>
+           </property>
+           <property name="text">
+            <string>启动E听说中学</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="PushButton" name="readdir_button">
+           <property name="font">
+            <font>
+             <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+            </font>
+           </property>
+           <property name="locale">
+            <locale language="Chinese" country="China"/>
+           </property>
+           <property name="text">
+            <string>立即读取试卷目录</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="PushButton" name="help_button">
+           <property name="font">
+            <font>
+             <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+            </font>
+           </property>
+           <property name="locale">
+            <locale language="Chinese" country="China"/>
+           </property>
+           <property name="text">
+            <string>打开帮助文件</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacer_2">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <spacer name="verticalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <spacer name="horizontalSpacer_3">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="HyperlinkButton" name="bilibili_button">
+           <property name="text">
+            <string>Visit Bilibili</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_3">
+         <item>
+          <spacer name="horizontalSpacer_4">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="HyperlinkButton" name="github_button">
+           <property name="text">
+            <string>Visit GitHub</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="creditLabel">
+     <property name="text">
+      <string>Made by Dersuels Morest with PyQt5&amp;PyQt-Fluent-Widgets</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="verLabel">
+     <property name="text">
+      <string>Version 1.0.0</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="Line" name="line">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="BodyLabel" name="tip">
+     <property name="font">
+      <font>
+       <family>Saira + Source Han Sans CN + WFM Sans SC</family>
+      </font>
+     </property>
+     <property name="text">
+      <string>Tip: ゆんゆん電波シンドローム!!</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>HyperlinkButton</class>
+   <extends>QPushButton</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>TitleLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>BodyLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>PushButton</class>
+   <extends>QPushButton</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>SubtitleLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

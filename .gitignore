@@ -1,0 +1,18 @@
+# 字节码和缓存
+__pycache__/
+*.py[cod]
+
+# 日志文件
+logs/
+*.log
+
+# 虚拟环境
+venv/
+env/
+
+# VS Code 配置
+.vscode/
+
+# 其他系统或IDE文件
+.DS_Store
+Thumbs.db
