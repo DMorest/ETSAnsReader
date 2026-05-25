@@ -474,11 +474,19 @@ class AppController(QObject):
         self.ansparse(folder_name)
 
     def ansparse(self, folder_name):
+        progress_bar = self.window.ansparse_interface.progressBar
+        progress_bar.setValue(0)
         self.window.ansparse_interface.ansBrowser.setFont(QFont("Consolas", 13))
         self.window.stackedWidget.setCurrentWidget(self.window.ansparse_interface)
         route_key = self.window.ansparse_interface.objectName()
         self.window.navigationInterface.panel.setCurrentItem(route_key)
         print(f"Detected AnsParse! Resource ID: {folder_name}")
+        QTimer.singleShot(500, lambda: self._do_ansparse(folder_name, progress_bar))
+
+    def _do_ansparse(self, folder_name, progress_bar):
+        def set_progress(val):
+            progress_bar.setValue(val)
+            QApplication.processEvents()
         appdata = os.environ.get('APPDATA', '')
         if not appdata:
             print("AnsParse failed: Can't get AppData")
