@@ -252,7 +252,7 @@
       </font>
      </property>
      <property name="text">
-      <string>开机自启动（默认关）</string>
+      <string>开机自启动</string>
      </property>
     </widget>
    </item>
@@ -265,7 +265,7 @@
       </font>
      </property>
      <property name="text">
-      <string>随E听说中学启动（默认开）</string>
+      <string>随E听说中学启动</string>
      </property>
      <property name="checked">
       <bool>true</bool>

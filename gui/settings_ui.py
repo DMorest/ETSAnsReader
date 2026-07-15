@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\settings.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\settings.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -224,8 +224,8 @@ class Ui_Form(object):
         self.label_10.setText(_translate("Form", "背景透明度可调整范围为0~1（1为完全不透明），步长为0.01，推荐0.50以下以确保可读性。默认为0.30。"))
         self.label_8.setText(_translate("Form", "*目前背景切换暂不支持，白天默认为Breach of Faith，夜晚默认为Grievous Lady，未来更新可能添加支持。"))
         self.label_4.setText(_translate("Form", "设置程序行为"))
-        self.autoStartCheckBox.setText(_translate("Form", "开机自启动（默认关）"))
-        self.followStartCheckBox.setText(_translate("Form", "随E听说中学启动（默认开）"))
+        self.autoStartCheckBox.setText(_translate("Form", "开机自启动"))
+        self.followStartCheckBox.setText(_translate("Form", "随E听说中学启动"))
         self.label_5.setText(_translate("Form", "快捷键"))
         self.label_6.setText(_translate("Form", "设置老板键（按下一键隐藏）"))
         self.hotkeyEdit.setText(_translate("Form", "修改"))

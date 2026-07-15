@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\home.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\home.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -142,7 +142,7 @@ class Ui_Form(object):
         self.titleLabel.setText(_translate("Form", "Welcome! "))
         self.subtLabel1.setText(_translate("Form", "欢迎使用ETSAnsReader - 这是一款用于读取ETS（E听说中学）下载的试卷的答案的程序。"))
         self.subtLabel2.setText(_translate("Form", "目前仅支持读取高中版上海的标准听说测试试卷答案。（包含听力答案+口语参考回答）"))
-        self.subtLabel3.setText(_translate("Form", "（如果你愿意提供样本或合作，做其他版本的也不是不行（）"))
+        self.subtLabel3.setText(_translate("Form", "未来会对其他地区增加支持，本项目也已在GitHub开源，欢迎各位贡献代码！"))
         self.subt_label.setText(_translate("Form", "试试下面这些操作："))
         self.ets_launch_button.setText(_translate("Form", "启动E听说中学"))
         self.readdir_button.setText(_translate("Form", "立即读取试卷目录"))
@@ -150,6 +150,6 @@ class Ui_Form(object):
         self.bilibili_button.setText(_translate("Form", "Visit Bilibili"))
         self.github_button.setText(_translate("Form", "Visit GitHub"))
         self.creditLabel.setText(_translate("Form", "Made by Dersuels Morest with PyQt5&PyQt-Fluent-Widgets"))
-        self.verLabel.setText(_translate("Form", "Version 1.0.0"))
+        self.verLabel.setText(_translate("Form", "Version 1.2.0"))
         self.tip.setText(_translate("Form", "Tip: ゆんゆん電波シンドローム!!"))
 from qfluentwidgets import BodyLabel, HyperlinkButton, PushButton, SubtitleLabel, TitleLabel

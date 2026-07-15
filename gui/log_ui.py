@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\log.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\log.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -46,12 +46,12 @@ class Ui_Form(object):
         self.horizontalLayout.addWidget(self.subtLabel3)
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.horizontalLayout.addItem(spacerItem)
-        self.pushButton = PrimaryPushButton(Form)
+        self.issueButton = PrimaryPushButton(Form)
         font = QtGui.QFont()
         font.setFamily("Saira + Source Han Sans CN + WF")
-        self.pushButton.setFont(font)
-        self.pushButton.setObjectName("pushButton")
-        self.horizontalLayout.addWidget(self.pushButton)
+        self.issueButton.setFont(font)
+        self.issueButton.setObjectName("issueButton")
+        self.horizontalLayout.addWidget(self.issueButton)
         self.verticalLayout.addLayout(self.horizontalLayout)
         self.logBrowser = TextBrowser(Form)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
@@ -81,5 +81,5 @@ class Ui_Form(object):
         self.subtLabel1.setText(_translate("Form", "该页面为输出日志页，用于诊断程序运行状况与错误。一般来说，你不需要在这里做什么操作，但若程序遇到错误，请发送该窗口的内容以方便我们诊断。"))
         self.subtLabel2.setText(_translate("Form", "你也可以导航至程序安装目录下的logs文件夹，向我们发送对应的日志。"))
         self.subtLabel3.setText(_translate("Form", "你可以点击右侧按钮在GitHub上提交issue，方便我们解决问题并改善该程序。"))
-        self.pushButton.setText(_translate("Form", "Report Issue"))
+        self.issueButton.setText(_translate("Form", "Report Issue"))
 from qfluentwidgets import BodyLabel, PrimaryPushButton, TextBrowser, TitleLabel

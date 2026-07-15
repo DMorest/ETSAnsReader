@@ -79,7 +79,7 @@
       </spacer>
      </item>
      <item>
-      <widget class="PrimaryPushButton" name="pushButton">
+      <widget class="PrimaryPushButton" name="issueButton">
        <property name="font">
         <font>
          <family>Saira + Source Han Sans CN + WF</family>

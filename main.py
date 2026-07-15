@@ -7,8 +7,8 @@ import json
 import glob
 from datetime import datetime
 from PyQt5.QtCore import Qt, QTimer, QObject, pyqtSignal, QMutex, QMutexLocker, pyqtSlot, QThread, QSharedMemory, QSettings, QMetaObject, Q_ARG
-from PyQt5.QtGui import QPixmap, QKeySequence, QFont
-from PyQt5.QtWidgets import QApplication, QButtonGroup, QRadioButton, QLabel, QMessageBox, QVBoxLayout, QWidget
+from PyQt5.QtGui import QPixmap, QKeySequence, QFont, QFontDatabase
+from PyQt5.QtWidgets import QApplication, QButtonGroup, QRadioButton, QLabel, QMessageBox, QVBoxLayout, QWidget, QTextEdit
 from qfluentwidgets import setTheme, Theme, qconfig, InfoBar, InfoBarPosition, FluentIcon
 from pynput import keyboard
 import subprocess          
@@ -18,6 +18,8 @@ import win32gui
 import win32con
 import traceback
 import threading
+import webbrowser
+import ctypes
 from pathlib import Path   
 
 from MainWindow import MainWindow
@@ -110,36 +112,6 @@ class QtLogger(QObject):
         if self.log_file:
             self.log_file.close()
 
-class ProcessWatcher(QThread):
-    process_status_changed = pyqtSignal(bool)
-
-    def __init__(self, process_name='Ets.exe'):
-        super().__init__()
-        self.process_name = process_name
-        self.is_running = False
-        self._is_watching = True
-
-    def run(self):
-        while self._is_watching:
-            current_status = self.check_process()
-            if current_status != self.is_running:
-                self.is_running = current_status
-                self.process_status_changed.emit(self.is_running)
-            self.sleep(3)
-
-    def check_process(self):
-        for proc in psutil.process_iter(['name']):
-            try:
-                if proc.info['name'] == self.process_name:
-                    return True
-            except (psutil.NoSuchProcess, psutil.AccessDenied):
-                pass
-        return False
-
-    def stop(self):
-        self._is_watching = False
-        self.quit()
-        self.wait()
 
 class AppController(QObject):
     def __init__(self):
@@ -201,6 +173,18 @@ class AppController(QObject):
         self.parse_btn = self.window.readres_interface.parse_button
         self.parse_btn.clicked.connect(self.on_parse_clicked)
 
+        # Export at AnsParse
+        self.export_btn = self.window.ansparse_interface.export_button
+        self.export_btn.clicked.connect(self.on_export_clicked)
+
+        # Preview at AnsParse
+        self.preview_btn = self.window.ansparse_interface.prev_button
+        self.preview_btn.clicked.connect(self.on_preview_clicked)
+
+        # Report issue at Log
+        self.issue_btn = self.window.log_interface.issueButton
+        self.issue_btn.clicked.connect(self.on_issue_clicked)
+
         # Autostart at Settings
         self.auto_start_cb = self.window.settings_interface.autoStartCheckBox
         self.auto_start_cb.stateChanged.connect(self.on_auto_start_changed)
@@ -209,7 +193,7 @@ class AppController(QObject):
         # FollowStart at Settings
         self.follow_checkbox = self.window.settings_interface.followStartCheckBox
         self.follow_checkbox.toggled.connect(self.on_follow_toggled)
-        self.on_follow_toggled(self.follow_checkbox.isChecked())
+        self._sync_follow_state()
 
         # Opacity slider for background
         self.opacity_slider = self.window.settings_interface.horizontalSlider
@@ -237,6 +221,22 @@ class AppController(QObject):
         qconfig.themeChanged.connect(self.on_theme_changed)
         self.on_theme_changed()
 
+        # Reparse at AnsParse
+        self.current_parsing_folder = None
+        self.reparse_btn = self.window.ansparse_interface.pushButton
+        self.reparse_btn.clicked.connect(self.on_reparse_clicked)
+
+        # UpdCheck at AnsParse
+        self.update_btn = self.window.about_interface.pushButton
+        self.update_btn.clicked.connect(self.on_update_clicked)
+
+        # Parse Type ComboBox at Readres
+        self.parse_type_combo = self.window.readres_interface.comboBox
+        self.parse_type_combo.clear()
+        self.parse_type_combo.addItems(["上海高中英语听说", "北京高中英语听说", "深圳高中英语听说"])
+        self.parse_type_combo.setPlaceholderText("选择解析试卷类型")
+        self.parse_type_combo.setCurrentIndex(-1)
+        
         print("Signal-Slot connections initialization success!")
 
     def load_tips(self):
@@ -471,42 +471,95 @@ class AppController(QObject):
                 folder_name = os.path.basename(folder_path)
             else:
                 folder_name = "None"
-        self.ansparse(folder_name)
+        combo = self.parse_type_combo
+        current_type = combo.currentText()
+        if combo.currentIndex() == -1:
+            InfoBar.warning(
+                title='提示',
+                content='未选择解析试卷类型',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=2000,
+                parent=self.window
+            )
+            return
+        if current_type == "上海高中英语听说":
+            self.ansparse_shanghai(folder_name)
+        elif current_type == "北京高中英语听说":
+            self.ansparse_beijing(folder_name)
+        elif current_type == "深圳高中英语听说":
+            self.ansparse_shenzhen(folder_name)
+        else:
+            InfoBar.warning(
+                title='提示',
+                content=f'未知的解析试卷类型：{current_type}',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=2000,
+                parent=self.window
+            )
 
-    def ansparse(self, folder_name):
+    def ansparse_shanghai(self, folder_name):
         progress_bar = self.window.ansparse_interface.progressBar
         progress_bar.setValue(0)
-        self.window.ansparse_interface.ansBrowser.setFont(QFont("Consolas", 13))
+        self.window.ansparse_interface.ansBrowser.setFont(QFont("Consolas", 12))
+        self.current_parsing_folder = folder_name
         self.window.stackedWidget.setCurrentWidget(self.window.ansparse_interface)
         route_key = self.window.ansparse_interface.objectName()
         self.window.navigationInterface.panel.setCurrentItem(route_key)
         print(f"Detected AnsParse! Resource ID: {folder_name}")
         QTimer.singleShot(500, lambda: self._do_ansparse(folder_name, progress_bar))
 
+    def ansparse_beijing(self, folder_name):
+        progress_bar = self.window.ansparse_interface.progressBar
+        progress_bar.setValue(0)
+        QMessageBox.information(
+            self.window,
+            "提示",
+            "北京高中英语听说解析功能尚未实现，敬请期待。"
+        )
+
+    def ansparse_shenzhen(self, folder_name):
+        progress_bar = self.window.ansparse_interface.progressBar
+        progress_bar.setValue(0)
+        QMessageBox.information(
+            self.window,
+            "提示",
+            "深圳高中英语听说解析功能尚未实现，敬请期待。"
+        )
+
     def _do_ansparse(self, folder_name, progress_bar):
         def set_progress(val):
             progress_bar.setValue(val)
             QApplication.processEvents()
+        set_progress(0)
         appdata = os.environ.get('APPDATA', '')
         if not appdata:
             print("AnsParse failed: Can't get AppData")
             QMessageBox.critical(self.window, "试卷无法解析", "无法获取APPDATA路径！\n请尝试以管理员权限重新运行本程序。")
+            set_progress(0)
             return
         folder_path = os.path.join(appdata, 'ETS', folder_name)
         if not os.path.exists(folder_path):
             print("AnsParse failed: Can't find designated resource folder")
             QMessageBox.critical(self.window, "试卷无法解析", f"试卷文件夹不存在：{folder_path}")
+            set_progress(0)
             return
+        set_progress(5)
         template_dirs = glob.glob(os.path.join(folder_path, "template_*"))
         if not template_dirs:
             print(f"AnsParse failed: Can't find {folder_path}\\template_*")
             QMessageBox.critical(self.window, "试卷无法解析", f"试卷解析失败！\n找不到{folder_path}\\template_*文件夹，\n可能是下载资源损坏。")
+            set_progress(0)
             return
         template_dir = template_dirs[0]
         res_json = os.path.join(template_dir, "res.json")
         if not os.path.exists(res_json):
             print(f"AnsParse failed: Can't find {res_json}")
             QMessageBox.critical(self.window, "试卷无法解析", f"试卷解析失败！\n找不到{res_json}文件，\n可能是下载资源损坏。")
+            set_progress(0)
             return
         try:
             with open(res_json, 'r', encoding='utf-8') as f:
@@ -526,17 +579,22 @@ class AppController(QObject):
             if not find_shanghai(data):
                 print(f"AnsParse failed: Not Shanghai test (1:Can't match any shanghai key in {res_json})")
                 QMessageBox.critical(self.window, "试卷无法解析", f"试卷解析失败！\n该试卷并非上海地区高中英语听说测试卷，暂不支持解析。\n(Error Code: 1)")
+                set_progress(0)
                 return
         except Exception as e:
             print(f"AnsParse failed: Exception during json parse: {e}")
             QMessageBox.critical(self.window, "试卷无法解析", f"试卷解析失败！\n解析json失败：{e}")
+            set_progress(0)
             return
+        set_progress(15)
         content_dirs = glob.glob(os.path.join(folder_path, "content_*"))
         if len(content_dirs) != 12:
             print(f"AnsParse failed: Not Shanghai test (2:Didn't match 12 content_* folders as excepted)")
             QMessageBox.critical(self.window, "试卷无法解析", "试卷解析失败！\n该试卷并非上海地区高中英语听说测试卷，暂不支持解析。\n(Error Code: 2)")
+            set_progress(0)
             return
         print("AnsParse matched Shanghai test!")
+        set_progress(20)
 
         template_path = os.path.join(BASE_DIR, "wildcard_text", "shanghai.txt")
         try:
@@ -545,7 +603,9 @@ class AppController(QObject):
         except Exception as e:
             print(f"AnsParse failed: Can't find wildcard template: {e}")
             QMessageBox.critical(self.window, "试卷无法解析", f"无法读取模板文件：{e}")
+            set_progress(0)
             return
+        set_progress(25)
         
         content_dirs.sort(key=lambda x: int(x.split('_')[-1]))
         def read_content_json(dir_path):
@@ -575,12 +635,14 @@ class AppController(QObject):
             if not data:
                 print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
                 QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+                set_progress(0)
                 return
             xtlist = data.get('xtlist', [])
             for item in xtlist:
                 ans = item.get('answer', '').strip()
                 if ans:
                     answers.append(ans)
+        set_progress(35)
         
         # reading content #3~5: Pt1 SecB
         for idx in [2, 3, 4]:
@@ -588,12 +650,14 @@ class AppController(QObject):
             if not data:
                 print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
                 QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+                set_progress(0)
                 return
             xtlist = data.get('xtlist', [])
             for item in xtlist:
                 ans = item.get('answer', '').strip()
                 if ans:
                     answers.append(ans)
+        set_progress(45)
 
         # reading content #9: Pt2 SecC
         idx = 8
@@ -601,12 +665,14 @@ class AppController(QObject):
         if not data:
             print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
             QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+            set_progress(0)
             return
         question = data.get('question', [])
         for q in question[:2]:
             std_arr = q.get('std', [])
             for v in std_arr[:2]:
                 section_c.append(v.get('value', '').strip())
+        set_progress(55)
 
         # reading content #10: Pt2 SecD
         idx = 9
@@ -614,10 +680,12 @@ class AppController(QObject):
         if not data:
             print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
             QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+            set_progress(0)
             return
         std_arr = data.get('std', [])
         for v in std_arr[:2]:
             section_d.append(v.get('value', '').strip())
+        set_progress(65)
         
         # reading content #11: Pt2 SecE
         idx = 10
@@ -625,12 +693,14 @@ class AppController(QObject):
         if not data:
             print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
             QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+            set_progress(0)
             return
         question = data.get('question', [])
         for q in question[:4]:
             std_arr = q.get('std', [])
             if std_arr:
                 section_e.append(std_arr[0].get('value', '').strip())
+        set_progress(75)
 
         # reading content #12: Pt2 SecF
         # Last Call!!!! 行くぞ!!!!
@@ -640,12 +710,14 @@ class AppController(QObject):
         if not data:
             print(f"AnsParse failed: Can't find content.json in {os.path.basename(content_dirs[idx])}")
             QMessageBox.critical(self.window, "读取答案失败", f"{os.path.basename(content_dirs[idx])}文件夹下找不到答案文件！")
+            set_progress(0)
             return
         question = data.get('question', [])
         for q in question[:2]:
             std_arr = q.get('std', [])
             for v in std_arr[:2]:
                 section_f.append(v.get('value', '').strip())
+        set_progress(85)
         
         print("AnsParse data read complete! Now parsing...")
         # Data read complete, now parsing
@@ -661,6 +733,7 @@ class AppController(QObject):
             else:
                 new_chars.append(ch)
         result = ''.join(new_chars)
+        set_progress(90)
 
         # Part2 SecC
         star_idx = 0
@@ -705,21 +778,175 @@ class AppController(QObject):
             else:
                 new_chars.append(ch)
         result = ''.join(new_chars)
+        set_progress(100)
 
         self.window.ansparse_interface.ansBrowser.setPlainText(result)
         QMessageBox.information(self.window, "答案解析成功", f"已成功解析<{folder_name}>答案！")
         print("AnsParse complete!")
 
+    def on_reparse_clicked(self):
+        if self.current_parsing_folder is None:
+            InfoBar.warning(
+                title='提示',
+                content='尚未解析任何试卷，请先选择并解析一份试卷。',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=3000,
+                parent=self.window
+            )
+            return
+        combo = self.parse_type_combo
+        current_type = combo.currentText()
+        if combo.currentIndex() == -1:
+            InfoBar.warning(
+                title='提示',
+                content='未选择解析试卷类型',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=2000,
+                parent=self.window
+            )
+            return
+        if current_type == "上海高中英语听说":
+            self.ansparse_shanghai(self.current_parsing_folder)
+        elif current_type == "北京高中英语听说":
+            self.ansparse_beijing(self.current_parsing_folder)
+        elif current_type == "深圳高中英语听说":
+            self.ansparse_shenzhen(self.current_parsing_folder)
+        else:
+            InfoBar.warning(
+                title='提示',
+                content=f'未知的解析试卷类型：{current_type}',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=2000,
+                parent=self.window
+            )
+
+    def on_export_clicked(self):
+        if self.current_parsing_folder is None:
+            QMessageBox.information(
+                self.window,
+                "无法导出",
+                "暂未解析任何试卷"
+            )
+            return
+
+        desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+        file_name = f"{self.current_parsing_folder}.txt"
+        file_path = os.path.join(desktop, file_name)
+
+        text = self.window.ansparse_interface.ansBrowser.toPlainText()
+        if not text.strip():
+            QMessageBox.information(
+                self.window,
+                "无法导出",
+                "当前解析结果为空，无法导出"
+            )
+            return
+
+        # 如果文件已存在，询问是否覆盖
+        if os.path.exists(file_path):
+            reply = QMessageBox.question(
+                self.window,
+                "已有导出文件",
+                f"桌面已有同名文件 {file_name}，是否覆盖？",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No
+            )
+            if reply != QMessageBox.Yes:
+                return
+
+        try:
+            with open(file_path, "w", encoding="utf-8") as f:
+                f.write(text)
+            print(f"Exported current parsed answer to: {file_name}")
+            QMessageBox.information(
+                self.window,
+                "导出成功",
+                f"答案已导出至桌面：{file_name}"
+            )
+        except Exception as e:
+            print(f"Export parsed answer failed! Exception: {e}")
+            QMessageBox.critical(
+                self.window,
+                "导出失败",
+                f"无法写入文件：{e}"
+            )
+
+    def on_preview_clicked(self):
+        text = self.window.ansparse_interface.ansBrowser.toPlainText()
+        if not text.strip():
+            InfoBar.warning(
+                title='提示',
+                content='无已解析答案',
+                orient=Qt.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.BOTTOM_RIGHT,
+                duration=2000,
+                parent=self.window
+            )
+            return
+        self.preview = QWidget()
+        self.preview.setAttribute(Qt.WA_DeleteOnClose)
+        self.preview.destroyed.connect(lambda: setattr(self, 'preview', None))
+        self.preview.setWindowTitle("答案预览")
+        self.preview.setFixedSize(400, 400)
+        self.preview.setWindowFlags(self.preview.windowFlags() & ~Qt.WindowMaximizeButtonHint)
+        screen_geometry = QApplication.primaryScreen().geometry()
+        x = screen_geometry.width() - self.preview.width()
+        y = 0
+        self.preview.move(x, y)
+        text_edit = QTextEdit(self.preview)
+        text_edit.setPlainText(text)
+        text_edit.setFont(QFont("Consolas", 12))
+        text_edit.setReadOnly(True)
+        text_edit.setGeometry(0, 0, self.preview.width(), self.preview.height())
+
+        self.preview.show()
+
     def on_help_clicked(self):
         help_file = os.path.join(os.path.dirname(__file__), "help.txt")
-        if os.path.exists(help_file):
-            try:
-                os.startfile(help_file)
-                print(f"Open file success: {help_file}")
-            except Exception as e:
-                print(f"Open file failed: {e}")
+        if not os.path.exists(help_file):
+            QMessageBox.warning(self.window, "错误", f"帮助文件不存在：{help_file}\n请检查程序完整性！")
+            return
+        try:
+            with open(help_file, "r", encoding="utf-8") as f:
+                content = f.read()
+        except Exception as e:
+            print(f"Read help file failed: {e}")
+            QMessageBox.critical(self.window, "错误", f"读取帮助文件失败：{e}")
+            return
+        self.help_window = QWidget()
+        self.help_window.setAttribute(Qt.WA_DeleteOnClose)
+        self.help_window.destroyed.connect(lambda: setattr(self, 'help_window', None))
+        self.help_window.setWindowTitle("帮助")
+        self.help_window.setFixedSize(550, 700)
+        self.help_window.setWindowFlags(self.help_window.windowFlags() & ~Qt.WindowMaximizeButtonHint)
+        layout = QVBoxLayout(self.help_window)
+        text_edit = QTextEdit()
+        text_edit.setPlainText(content)
+        text_edit.setReadOnly(True)
+        font_path = os.path.join(BASE_DIR, "fonts", "out.ttf")
+        font_id = QFontDatabase.addApplicationFont(font_path)
+        font_families = QFontDatabase.applicationFontFamilies(font_id) if font_id != -1 else []
+        if font_families:
+            custom_font = QFont(font_families[0], 12)
+            print(f"Loaded custom font: {font_families[0]}")
         else:
-            print(f"File does not exist: {help_file}")
+            custom_font = QFont("Consolas", 12) 
+            print("Failed to load custom font, using fallback")
+        text_edit.setFont(custom_font)
+        text_edit.setStyleSheet(f"font-family: '{custom_font.family()}'; font-size: 12pt;")
+        layout.addWidget(text_edit)
+        screen_geometry = QApplication.primaryScreen().geometry()
+        x = (screen_geometry.width() - self.help_window.width()) // 2
+        y = (screen_geometry.height() - self.help_window.height()) // 2
+        self.help_window.move(x, y)
+        self.help_window.show()
 
     def on_theme_button_clicked(self, button, silent=False):
         if button is self.window.settings_interface.radioButton:
@@ -842,50 +1069,56 @@ class AppController(QObject):
         enable = (state == Qt.Checked)
         self._set_auto_start(enable)
 
+    def _get_scripts_dir(self):
+        base = os.path.dirname(sys.argv[0]) if getattr(sys, 'frozen', False) else BASE_DIR
+        return os.path.join(base, "scripts")
+    
+    def _is_task_installed(self, task_name="ETSAnsReader_Watcher"):
+        try:
+            result = subprocess.run(
+                ["schtasks", "/query", "/tn", task_name],
+                capture_output=True, text=True, encoding="gbk"
+            )
+            return result.returncode == 0
+        except:
+            return False
+        
+    def _run_powershell_as_admin(self, script_path, wait=False):
+        script_abs = os.path.abspath(script_path)
+        cmd = f'powershell.exe -ExecutionPolicy Bypass -File "{script_abs}"'
+        ctypes.windll.shell32.ShellExecuteW(None, "runas", "powershell.exe", 
+            f'-ExecutionPolicy Bypass -File "{script_abs}"', None, 1 if wait else 0)
+        
     def on_follow_toggled(self, checked):
         if checked:
-            # Start Daemon
-            if not hasattr(self, 'process_watcher') or not self.process_watcher.isRunning():
-                self.process_watcher = ProcessWatcher()
-                self.process_watcher.process_status_changed.connect(self.on_ets_status_changed)
-                self.process_watcher.start()
-                print("Daemon launched and listening for Ets.exe")
-        else:
-            # Terminate Daemon
-            if hasattr(self, 'process_watcher') and self.process_watcher.isRunning():
-                self.process_watcher.stop()
-                print("Daemon terminated")
-
-    def on_ets_status_changed(self, is_running):
-        if is_running:
-            print("Detected Ets.exe instance! Starting program...")
-            self._activate_or_launch()
-
-    def _activate_or_launch(self):
-        # Try match current window instance
-        hwnd = win32gui.FindWindow(None, "ETSAnsReader") 
-        if hwnd:
-            win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)  
-            win32gui.SetForegroundWindow(hwnd)
-            print("Activated the window current running")
-        else:
-            if getattr(sys, 'frozen', False):
-                app_path = sys.executable
-            else:
-                app_path = sys.argv[0]
-                # 更好的做法是使用 pythonw.exe 来避免控制台，但简单起见直接用 python.exe
-                # 你可以写死 python 解释器路径
-                # app_path = r"C:\Python39\python.exe"
-                # args = [app_path, sys.argv[0]]
-                # subprocess.Popen(args)
-                # 这里为了简单，直接尝试启动当前脚本，可能不行        <-- sensei dxxpsxxk is right, i guess
-                print("AutoStart or FollowStart not supported in Dev instances(not exe)")
+            scripts_dir = self._get_scripts_dir()
+            install_script = os.path.join(scripts_dir, "Install-Watcher.ps1")
+            if not os.path.exists(install_script):
+                QMessageBox.warning(self.window, "错误", "找不到安装脚本 Install-Watcher.ps1\n请确保程序完整！")
+                self.follow_checkbox.blockSignals(True)
+                self.follow_checkbox.setChecked(False)
+                self.follow_checkbox.blockSignals(False)
                 return
-            try:
-                subprocess.Popen([app_path])
-                print("New instance launched")
-            except Exception as e:
-                print(f"Launch failed: {e}")
+            self._run_powershell_as_admin(install_script, wait=True)
+            QTimer.singleShot(1000, lambda: self._sync_follow_state())
+        else:
+            scripts_dir = self._get_scripts_dir()
+            uninstall_script = os.path.join(scripts_dir, "Uninstall-Watcher.ps1")
+            if os.path.exists(uninstall_script):
+                self._run_powershell_as_admin(uninstall_script, wait=True)
+            else:
+                subprocess.run(["schtasks", "/delete", "/tn", "ETSAnsReader_Watcher", "/f"], shell=True)
+            self._sync_follow_state()
+
+    def _sync_follow_state(self):
+        installed = self._is_task_installed()
+        self.follow_checkbox.blockSignals(True)
+        self.follow_checkbox.setChecked(installed)
+        self.follow_checkbox.blockSignals(False)
+        if installed:
+            print("Daemon registered")
+        else:
+            print("Daemon unregistered")
 
     def init_hotkey_ui(self):
         self.hotkey_line = self.window.settings_interface.hotkeyLine
@@ -1033,11 +1266,24 @@ class AppController(QObject):
                         dialogs_to_hide.append(w)
                         w.hide()
             self._hidden_dialogs = dialogs_to_hide
+            if hasattr(self, 'preview') and self.preview and self.preview.isVisible():
+                dialogs_to_hide.append(self.preview)
+                self.preview.hide()
+            if hasattr(self, 'help_window') and self.help_window and self.help_window.isVisible():
+                dialogs_to_hide.append(self.help_window)
+                self.help_window.hide()
+                print("Preview hidden by bosskey")
+            self._hidden_dialogs = dialogs_to_hide
             print("Window hidden by bosskey")
         else:
             self.window.show()
             self.window.raise_()
             self.window.activateWindow()
+            if hasattr(self, '_hidden_dialogs'):
+                    for dlg in self._hidden_dialogs:
+                        dlg.show()
+                    self._hidden_dialogs.clear()
+                    print("Preview restored by bosskey")
             print("Window restored by bosskey")
         self.is_hidden = not self.window.isVisible()
 
@@ -1057,6 +1303,12 @@ class AppController(QObject):
             effect = QGraphicsOpacityEffect()
             effect.setOpacity(opacity)
             self.window.bg_label.setGraphicsEffect(effect)
+
+    def on_issue_clicked(self):
+        webbrowser.open("https://github.com/DMorest/ETSAnsReader/issues/new")
+
+    def on_update_clicked(self):
+        webbrowser.open("https://github.com/DMorest/ETSAnsReader/releases")
 
     def run(self):
         self.window.show()
@@ -1100,10 +1352,24 @@ class AppController(QObject):
 
 ### Program entry point ###
 if __name__ == '__main__':
-    os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "1"
+    os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "1"  
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
     app = QApplication(sys.argv)
+    fonts_dir = os.path.join(os.path.dirname(__file__), "fonts")
+    font_path = os.path.join(fonts_dir, "out.ttf")
+    if os.path.exists(font_path):
+        font_id = QFontDatabase.addApplicationFont(font_path)
+        if font_id != -1:
+            font_families = QFontDatabase.applicationFontFamilies(font_id)
+            if font_families:
+                app_font = QFont(font_families[0])
+                # app.setFont(app_font)
+                print("Custom font loaded successfully")
+        else:
+            print("Failed to load custom font")
+    else:
+        print(f"Font file not found: {font_path}")
     def global_exception_handler(exc_type, exc_value, exc_tb):
         traceback.print_exception(exc_type, exc_value, exc_tb)
     sys.excepthook = global_exception_handler

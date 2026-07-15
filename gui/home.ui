@@ -73,7 +73,7 @@
       <locale language="Chinese" country="China"/>
      </property>
      <property name="text">
-      <string>（如果你愿意提供样本或合作，做其他版本的也不是不行（）</string>
+      <string>未来会对其他地区增加支持，本项目也已在GitHub开源，欢迎各位贡献代码！</string>
      </property>
     </widget>
    </item>
@@ -254,7 +254,7 @@
    <item>
     <widget class="BodyLabel" name="verLabel">
      <property name="text">
-      <string>Version 1.0.0</string>
+      <string>Version 1.2.0</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -284,11 +284,6 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>HyperlinkButton</class>
-   <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
-  </customwidget>
-  <customwidget>
    <class>TitleLabel</class>
    <extends>QLabel</extends>
    <header>qfluentwidgets</header>
@@ -296,6 +291,11 @@
   <customwidget>
    <class>BodyLabel</class>
    <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>HyperlinkButton</class>
+   <extends>QPushButton</extends>
    <header>qfluentwidgets</header>
   </customwidget>
   <customwidget>

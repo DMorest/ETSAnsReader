@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\ansparse.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\ansparse.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #

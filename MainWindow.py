@@ -2,7 +2,7 @@ import sys
 import os
 from PyQt5.QtCore import Qt, QSize
 from PyQt5.QtWidgets import QApplication, QLabel, QGraphicsOpacityEffect
-from PyQt5.QtGui import QPixmap
+from PyQt5.QtGui import QPixmap, QIcon
 from qfluentwidgets import FluentWindow, NavigationItemPosition, FluentIcon
 
 from sub_pages import SubPage
@@ -82,5 +82,8 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.about_interface, FluentIcon.INFO, "关于", NavigationItemPosition.BOTTOM)
 
         self.setWindowTitle("ETSAnsReader")
+        icon_path = os.path.join(BASE_DIR, "famicon.ico")
+        if os.path.exists(icon_path):
+            self.setWindowIcon(QIcon(icon_path))
         self.switchTo(self.home_interface)
 

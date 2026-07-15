@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\readres.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\readres.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -60,6 +60,15 @@ class Ui_Form(object):
         self.horizontalLayout.addWidget(self.parse_button)
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.horizontalLayout.addItem(spacerItem)
+        self.comboBox = ComboBox(Form)
+        font = QtGui.QFont()
+        font.setFamily("Saira + Source Han Sans CN + WFM Sans SC")
+        self.comboBox.setFont(font)
+        self.comboBox.setObjectName("comboBox")
+        self.comboBox.addItem("")
+        self.comboBox.addItem("")
+        self.comboBox.addItem("")
+        self.horizontalLayout.addWidget(self.comboBox)
         self.verticalLayout.addLayout(self.horizontalLayout)
         self.scrollArea = ScrollArea(Form)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
@@ -109,5 +118,8 @@ class Ui_Form(object):
         self.subtLabel3.setText(_translate("Form", "如果列表为空，或者试卷文件夹的“修改时间”与你的期望完全不符，你可能需要在E听说中进入考试/作业来触发程序的资源下载，然后再刷新。"))
         self.readdir_button.setText(_translate("Form", "读取试卷目录"))
         self.parse_button.setText(_translate("Form", "解析该卷答案"))
+        self.comboBox.setItemText(0, _translate("Form", "上海高中英语听说"))
+        self.comboBox.setItemText(1, _translate("Form", "北京高中英语听说"))
+        self.comboBox.setItemText(2, _translate("Form", "深圳高中英语听说"))
         self.tip.setText(_translate("Form", "Tip: 世界～ぐるぐる～"))
-from qfluentwidgets import BodyLabel, PushButton, ScrollArea, TitleLabel
+from qfluentwidgets import BodyLabel, ComboBox, PushButton, ScrollArea, TitleLabel

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\gui\about.ui'
+# Form implementation generated from reading ui file 'c:\Users\Administrator\Documents\ETSAnsReader\dist\main.dist\gui\about.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -122,7 +122,7 @@ class Ui_Form(object):
         self.label_6.setText(_translate("Form", "关于此程序"))
         self.label.setText(_translate("Form", "ETSAnsReader - 一款用于提取ETS（E听说中学）下载试卷答案的程序。"))
         self.label_2.setText(_translate("Form", "Made by Dersuels Morest with PyQt5 & QFluentWidgets"))
-        self.label_3.setText(_translate("Form", "Version: 1.0.0"))
+        self.label_3.setText(_translate("Form", "Version: 1.2.0"))
         self.pushButton.setText(_translate("Form", "检查更新"))
         self.avaB.setText(_translate("Form", "TextLabel"))
         self.pushButton_2.setText(_translate("Form", "访问作者Bilibili"))

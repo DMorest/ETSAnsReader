@@ -61,7 +61,7 @@
         </font>
        </property>
        <property name="text">
-        <string>Version: 1.0.0</string>
+        <string>Version: 1.2.0</string>
        </property>
       </widget>
      </item>
@@ -244,11 +244,6 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>HyperlinkButton</class>
-   <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
-  </customwidget>
-  <customwidget>
    <class>TitleLabel</class>
    <extends>QLabel</extends>
    <header>qfluentwidgets</header>
@@ -256,6 +251,11 @@
   <customwidget>
    <class>BodyLabel</class>
    <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>HyperlinkButton</class>
+   <extends>QPushButton</extends>
    <header>qfluentwidgets</header>
   </customwidget>
   <customwidget>
